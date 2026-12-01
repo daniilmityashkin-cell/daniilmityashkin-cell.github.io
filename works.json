@@ -24,6 +24,11 @@
       "title": "Субтитры, говорящая голова",
       "video": "/static/media/other/reel-talk.mp4",
       "poster": "/static/media/other/reel-talk.jpg"
+    },
+    {
+      "title": "Субтитры Акция",
+      "video": "/xamauto субтитры.mp4",
+      "poster": "/static/media/other/reel-xamauto.jpg"
     }
   ],
   "video": [
@@ -66,6 +71,11 @@
       "title": "Ролик для конкурса",
       "video": "/static/media/other/video-contest.mp4",
       "poster": "/static/media/other/video-contest.jpg"
+    },
+    {
+      "title": "AI Video",
+      "video": "/AI Video.mp4",
+      "poster": "/static/media/other/video-ai.jpg"
     }
   ],
   "design": [
