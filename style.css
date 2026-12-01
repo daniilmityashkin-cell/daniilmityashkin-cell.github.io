@@ -213,8 +213,7 @@ footer a:hover{color:#fff}
 .marquee{overflow:hidden;padding:26px 0;border-block:1px solid rgba(255,255,255,.08);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .marquee .track{display:flex;width:max-content;animation:run 38s linear infinite}
 .marquee.rev .track{animation-direction:reverse;animation-duration:46s}
-.marquee span{font:200 clamp(40px,7vw,96px)/1 var(--head);text-transform:uppercase;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.5);padding-right:.4em}
-.marquee.rev span{font-family:"Bebas Neue",var(--head);font-weight:400;letter-spacing:.015em}
+.marquee span{font:400 clamp(40px,7vw,96px)/1 "Bebas Neue",var(--head);letter-spacing:.015em;text-transform:uppercase;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.5);padding-right:.4em}
 @keyframes run{to{transform:translateX(-50%)}}
 
 /* price "more" pill like the reference */
