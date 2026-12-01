@@ -438,6 +438,15 @@ body.svc-on{overflow:hidden}
 .about h3{font:800 clamp(28px,3.6vw,42px)/1.1 var(--head)}
 .about .tag.role{color:#bdbdbd;margin-top:-4px}
 .about p{max-width:560px;color:#d2d2d2}
+.about-quote{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;
+  column-gap:clamp(7px,2vw,18px);width:min(100%,620px);margin:9px 0 7px;
+}
+.about .about-quote p{
+  color:var(--text);font-size:clamp(17px,2.4vw,22px);font-weight:650;line-height:1.55;text-wrap:pretty;
+}
+.about-quote .quote-mark{color:#b4b4b4;font:400 clamp(35px,6vw,62px)/.72 Georgia,serif}
+.about-quote .quote-mark:last-child{align-self:end}
 .about .sep{display:block;width:56px;height:1px;background:rgba(255,255,255,.22);margin:10px 0 4px}
 .about .chips{justify-content:center}
 .about .txt .btn{align-self:center;margin-top:8px}
