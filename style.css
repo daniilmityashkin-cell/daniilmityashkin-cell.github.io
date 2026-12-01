@@ -441,7 +441,7 @@ body.svc-on{overflow:hidden}
 .about p{max-width:560px;color:#d2d2d2}
 .about-quote{margin:9px 0 7px}
 .about .about-quote p{
-  max-width:620px;color:var(--text);font-size:clamp(17px,2.4vw,22px);font-weight:650;line-height:1.55;text-wrap:balance;
+  max-width:620px;color:var(--text);font-size:clamp(15px,2.1vw,18px);font-weight:650;line-height:1.55;text-wrap:balance;
 }
 .about .sep{display:block;width:56px;height:1px;background:rgba(255,255,255,.22);margin:10px 0 4px}
 .about .chips{justify-content:center}
