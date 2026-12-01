@@ -277,6 +277,8 @@ def price_html(services):
         price = esc(s["price"])
         if s.get("from"):
             price = f'<small>от</small>{price}'
+        if s.get("unit"):
+            price += f' <small>/&nbsp;{esc(s["unit"])}</small>'
         cards.append(f'        <div class="price" data-reveal style="--d:{i * 90}ms"><h4>{esc(s["title"])}</h4><div class="p">{price}</div>'
                      f'<p>{esc(s["short"])}</p><button type="button" class="more" data-svc="{key}">Подробнее →</button></div>')
         details = ""
