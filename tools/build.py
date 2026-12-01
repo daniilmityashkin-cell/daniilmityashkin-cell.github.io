@@ -274,22 +274,27 @@ def svc_media(works, ref):
 def price_html(services):
     cards, modals = [], []
     for i, (key, s) in enumerate(services.items()):
-        price = (f'<small>от</small>{s["price"]}' if s.get("from") else s["price"])
+        price = esc(s["price"])
+        if s.get("from"):
+            price = f'<small>от</small>{price}'
         cards.append(f'        <div class="price" data-reveal style="--d:{i * 90}ms"><h4>{esc(s["title"])}</h4><div class="p">{price}</div>'
                      f'<p>{esc(s["short"])}</p><button type="button" class="more" data-svc="{key}">Подробнее →</button></div>')
-        inc = "".join(f'<div class="svc-i"><b>{esc(a)}</b><p>{esc(b)}</p></div>' for a, b in s["includes"])
-        media = "".join(svc_media(WORKS, r) for r in s.get("media", []))
-        row = " row" if s.get("media") and all(r[0] == "reels" for r in s["media"]) else ""  # all vertical: keep them in one line
-        modals.append(f'''  <div class="svc" id="svc-{key}" role="dialog" aria-modal="true" aria-label="{esc(s["title"])}" hidden>
-    <div class="svc-card">
-      <button type="button" class="svc-x" aria-label="Закрыть">×</button>
-      <div class="svc-media{row}">{media}</div>
-      <h3>{esc(s["title"])}</h3>
-      <div class="svc-price">{price}</div>
-      <p class="svc-lead">{esc(s["lead"])}</p>
+        details = ""
+        if s.get("includes"):
+            inc = "".join(f'<div class="svc-i"><b>{esc(a)}</b><p>{esc(b)}</p></div>' for a, b in s["includes"])
+            details = f'''
       <div class="svc-sep"></div>
       <span class="svc-tag">Что входит в стоимость</span>
-      <div class="svc-grid">{inc}</div>
+      <div class="svc-grid">{inc}</div>'''
+        media = "".join(svc_media(WORKS, r) for r in s.get("media", []))
+        row = " row" if s.get("media") and all(r[0] == "reels" for r in s["media"]) else ""  # all vertical: keep them in one line
+        preview = f'\n      <div class="svc-media{row}">{media}</div>' if media else ""
+        modals.append(f'''  <div class="svc" id="svc-{key}" role="dialog" aria-modal="true" aria-label="{esc(s["title"])}" hidden>
+    <div class="svc-card">
+      <button type="button" class="svc-x" aria-label="Закрыть">×</button>{preview}
+      <h3>{esc(s["title"])}</h3>
+      <div class="svc-price">{price}</div>
+      <p class="svc-lead">{esc(s["lead"])}</p>{details}
       <a class="btn" href="{TG}" target="_blank" rel="noopener">Обсудить в Telegram →</a>
     </div>
   </div>''')
