@@ -48,11 +48,6 @@
       "poster": "/static/media/other/fire-demo.jpg"
     },
     {
-      "title": "Промо-ролик к мероприятию",
-      "video": "/velesovdemo.mp4",
-      "poster": "/static/media/other/velesov-demo.jpg"
-    },
-    {
       "title": "Кинематографичная съёмка",
       "video": "/static/media/other/video-field.mp4",
       "poster": "/static/media/other/video-field.jpg"
