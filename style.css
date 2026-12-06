@@ -416,6 +416,8 @@ body.svc-on{overflow:hidden}
   .svc-media{flex-wrap:wrap;gap:8px;overflow:visible;margin:0;padding:0;scroll-snap-type:none}
   .svc-m{flex:0 0 100%;width:100%;height:auto;aspect-ratio:var(--r);border-radius:14px}
   .svc-m.vert{flex:0 0 calc(50% - 4px);width:auto}
+  #svc-montage .svc-media{flex-wrap:nowrap}
+  #svc-montage .svc-m,#svc-montage .svc-m.vert{flex:var(--r) 1 0;width:auto}
 }
 
 @media (max-width:640px){
