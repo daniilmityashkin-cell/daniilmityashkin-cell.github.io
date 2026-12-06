@@ -40,7 +40,6 @@ SECTIONS = {
 errors = []
 WORKS, SERVICES = {}, {}
 
-
 def ver(url):
     """url with a content hash, so a replaced file is never served from cache"""
     f = ROOT / url.lstrip("/")
@@ -49,10 +48,8 @@ def ver(url):
         return url
     return f"{url}?v={hashlib.md5(f.read_bytes()).hexdigest()[:8]}"
 
-
 def esc(s):
     return html.escape(s, quote=True)
-
 
 def plural(n):
     if n % 10 == 1 and n % 100 != 11:
@@ -61,30 +58,38 @@ def plural(n):
         return "работы"
     return "работ"
 
-
 # ---------- shared page parts ----------
 def head(title, desc, path, css_ver):
     return f'''<!doctype html>
 <html lang="ru">
 <head>
+  <title>Данил — монтаж Reels и Shorts от 1 300₽</title>
+  <meta name="description" content="Портфолио, примеры работ и условия сотрудничества">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://portfolio-danil.ru/">
+  <meta property="og:title" content="Данил — монтаж Reels и Shorts от 1 300₽">
+  <meta property="og:description" content="Портфолио, примеры работ и условия сотрудничества">
+  <meta property="og:image" content="https://portfolio-danil.ru/og-preview-v2.jpg?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Данил — монтаж Reels и Shorts от 1 300₽">
+  <meta name="twitter:description" content="Портфолио, примеры работ и условия сотрудничества">
+  <meta name="twitter:image" content="https://portfolio-danil.ru/og-preview-v2.jpg?v=2">
+  <link rel="icon" type="image/png" href="https://portfolio-danil.ru/favicon-v2.png?v=2">
+  <link rel="apple-touch-icon" href="https://portfolio-danil.ru/favicon-v2.png?v=2">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
-  <title>{esc(title)}</title>
-  <meta name="description" content="{esc(desc)}">
+
   <link rel="canonical" href="{SITE}{path}">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="{SITE}{path}">
-  <meta property="og:image" content="{SITE}/brand/66-smoke-on-black.png">
-  <meta property="og:title" content="{esc(title)}">
-  <meta property="og:description" content="{esc(desc)}">
+
   <meta name="theme-color" content="#050505">
-  <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+
   <link rel="preload" href="/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{css_ver}">
   <script>document.documentElement.classList.add('js')</script>
   <script src="{ver('/consent.js')}" defer></script>
 </head>'''
-
 
 def footer():
     return f'''<footer>
@@ -96,11 +101,9 @@ def footer():
   <a href="#top" onclick="scrollTo(0,0);return false">Наверх ↑</a>
 </footer>'''
 
-
 GUARD = ("<script>/* no \"save image\" menu or dragging for the logo and works */"
          "document.addEventListener('contextmenu',e=>{if(e.target.closest('img,video,.logo,.card,.wcard'))e.preventDefault()});"
          "document.addEventListener('dragstart',e=>{if(e.target.closest('img,video'))e.preventDefault()});</script>")
-
 
 def topbar(active):
     pills = "".join(f'<a class="pill{" on" if k == active else ""}" href="/{k}/">{v["title"]}</a>'
@@ -109,7 +112,6 @@ def topbar(active):
   <a class="back" href="/" aria-label="На главную"><img draggable="false" src="/brand/66-white.svg" alt="DANIL66" width="40" height="38"><span>← Главная</span></a>
   <nav class="pills" aria-label="Разделы">{pills}<a class="pill" href="/#about">Обо мне</a><a class="pill" href="/#prices">Прайс</a></nav>
 </header>'''
-
 
 # ---------- cards ----------
 def home_card(w):
@@ -120,7 +122,6 @@ def home_card(w):
     size = img_size(w["image"]) or (4, 3)
     return (f'      <figure class="card" data-cap="{t}" style="--r:{size[0] / size[1]:.4f}"><img src="{ver(w["image"])}" '
             f'alt="{t}" loading="lazy"></figure>')
-
 
 def grid_card(w, i):
     t = esc(w["title"])
@@ -136,7 +137,6 @@ def grid_card(w, i):
         box = f' style="--r:{size[0] / size[1]:.4f}"'
     return (f'      <figure class="wcard" data-kind="{kind}" data-reveal style="--d:{(i % 4) * 90}ms">'
             f'<div class="wbox"{box}>{media}</div><figcaption>{t}</figcaption></figure>')
-
 
 def section_page(sid, works, css):
     c = SECTIONS[sid]
@@ -166,7 +166,6 @@ def section_page(sid, works, css):
 </body>
 </html>
 '''
-
 
 def privacy_page(site, css):
     name = site.get("operator_name", "").strip()
@@ -224,12 +223,10 @@ def privacy_page(site, css):
 </html>
 '''
 
-
 def sitemap():
     urls = ["/", "/reels/", "/video/", "/design/", "/privacy/"]
     body = "\n".join(f"  <url><loc>{SITE}{u}</loc></url>" for u in urls)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}\n</urlset>\n'
-
 
 def img_size(url):
     """(width, height) of a local JPEG/PNG without extra libraries"""
@@ -251,7 +248,6 @@ def img_size(url):
         i += 2 + int.from_bytes(data[i + 2:i + 4], "big")
     return None
 
-
 def svc_media(works, ref):
     """preview tile keeping the work's own shape (vertical 9:16, horizontal 16:9, design by its size): nothing is cropped"""
     sid, title = ref
@@ -269,7 +265,6 @@ def svc_media(works, ref):
     size = img_size(w["image"]) or (4, 3)
     return (f'<div class="svc-m img" style="--r:{size[0] / size[1]:.4f}"><img src="{ver(w["image"])}" alt="{esc(title)}" '
             f'loading="lazy"></div>')
-
 
 def price_html(services):
     cards, modals = [], []
@@ -302,7 +297,6 @@ def price_html(services):
   </div>''')
     return "\n".join(cards), "\n".join(modals)
 
-
 def update_home(home, works):
     for sid in SECTIONS:
         m = re.search(r'(<section class="sec" data-amb id="%s">.*?<div class="stage">\n)(.*?)(\n      </div>)' % sid, home, re.S)
@@ -326,7 +320,6 @@ def update_home(home, works):
                   f'<link rel="stylesheet" href="{ver("/style.css")}">', home)
     home = re.sub(r'<script src="[^"]*app\.js[^"]*"></script>', f'<script src="{ver("/app.js")}"></script>', home)
     return home
-
 
 def main():
     check = "--check" in sys.argv
@@ -370,7 +363,6 @@ def main():
     if not check:
         print("Пересобрано:", ", ".join(stale) if stale else "ничего не изменилось")
     sys.exit(1 if errors else 0)
-
 
 if __name__ == "__main__":
     main()
