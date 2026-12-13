@@ -39,6 +39,16 @@
       "title": "Субтитры · 3 семейных авто",
       "video": "/static/media/other/reel-auto-3.mp4",
       "poster": "/static/media/other/reel-auto-3.jpg"
+    },
+    {
+      "title": "Субтитры · Toyota RAV4",
+      "video": "/static/media/other/reel-toyota-rav4.mp4",
+      "poster": "/static/media/other/reel-toyota-rav4.jpg"
+    },
+    {
+      "title": "Субтитры · Новогодняя акция ХАМ AUTO",
+      "video": "/static/media/other/reel-xam-santa.mp4",
+      "poster": "/static/media/other/reel-xam-santa.jpg"
     }
   ],
   "video": [
